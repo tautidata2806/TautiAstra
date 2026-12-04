@@ -1,0 +1,7 @@
+# TautiAstra · requiere Python 3.12 o superior
+kerykeion>=6.1,<7        # carta astral (efemérides suizas) + dibujo SVG
+streamlit>=1.50          # interfaz web
+geopy>=2.4               # buscar el lugar de nacimiento (OpenStreetMap)
+timezonefinder>=6.5      # zona horaria a partir de las coordenadas
+python-dotenv>=1.0       # leer credenciales del archivo .env
+psycopg[binary]>=3.2     # conexión a Supabase (PostgreSQL)
