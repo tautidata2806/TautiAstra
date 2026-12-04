@@ -85,6 +85,27 @@ FRASES_CARGA = [
 ]
 
 
+def correo_contacto() -> str:
+    """Correo de contacto para la política de datos (TAUTI_CONTACTO o el remitente)."""
+    import os
+    for clave in ("TAUTI_CONTACTO", "TAUTI_SMTP_USER"):
+        valor = os.getenv(clave, "").strip()
+        if not valor:
+            try:
+                valor = str(st.secrets.get(clave, "")).strip()
+            except Exception:
+                valor = ""
+        if valor:
+            return valor
+    return "el mismo correo desde el que te llega el horóscopo diario"
+
+
+@st.dialog("📄 Política de tratamiento de datos", width="large")
+def ver_politica():
+    texto = (BASE / "politica_datos.md").read_text(encoding="utf-8")
+    st.markdown(texto.replace("{contacto}", correo_contacto()).replace("{fecha}", "4 de diciembre de 2026"))
+
+
 @st.cache_data(show_spinner=False, ttl=3600)
 def buscar_lugar_cache(texto: str):
     return A.buscar_lugar(texto)
@@ -166,6 +187,8 @@ with st.sidebar:
              "cuando quieras (Ley 1581 de 2012, habeas data). Si no marcas la casilla, igual ves tu carta "
              "y no se guarda nada.",
     )
+    if st.button("📄 Leer la política de datos", type="tertiary", key="pol_sidebar"):
+        ver_politica()
     calcular_btn = st.button("✨ Calcular mi carta", type="primary", width="stretch")
 
 if calcular_btn:
@@ -213,6 +236,8 @@ with col_campana:
                 acepto = st.checkbox("Acepto recibir un correo diario de TautiAstra y que TautiData guarde "
                                      "mi correo y mis datos de nacimiento para enviármelo")
                 ok = st.form_submit_button("Suscribirme ✨", width="stretch")
+            if st.button("📄 Política de datos (Ley 1581)", type="tertiary", key="pol_popover"):
+                ver_politica()
             if ok:
                 if not acepto:
                     st.warning("Marca la casilla para confirmar.")
@@ -345,6 +370,9 @@ else:
         b2.link_button("🟢 Abrir en Spotify", c["spotify"], width="stretch")
         st.caption("¿Lo quieres cada mañana en tu correo, con canción incluida? Toca la 🔔 de arriba.")
 
+_, c_pol, _ = st.columns([2, 1, 2])
+if c_pol.button("📄 Política de tratamiento de datos", type="tertiary", key="pol_pie", width="stretch"):
+    ver_politica()
 st.markdown('<div class="pie">TautiAstra by TautiData ✦ Datos aceitosos para gente aceitosa<br>'
             'Cálculos con Kerykeion y efemérides suizas · Hecho para divertirse, no para tomar decisiones médicas ni financieras 😉</div>',
             unsafe_allow_html=True)
