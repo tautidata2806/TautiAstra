@@ -46,6 +46,12 @@ import astro_core as A
 import interpretaciones as I
 import almacen as S
 
+def env(nombre: str, defecto: str = "") -> str:
+    """Lee una variable de entorno y le quita espacios y saltos de línea
+    sobrantes (pasa mucho al pegar valores en los Secrets de GitHub)."""
+    return " ".join((os.getenv(nombre) or defecto).split())
+
+
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -129,7 +135,7 @@ def construir_mensaje(correo: str, datos: A.DatosNacimiento, remitente: str,
     msg = EmailMessage()
     msg["Subject"] = f"{I.emoji_signo(h['signo_solar'])} Tu horóscopo aceitoso de hoy, {nombre}"
     msg["From"] = remitente
-    msg["To"] = correo
+    msg["To"] = correo.strip()
     msg.set_content(armar_texto(nombre, h))
 
     logo = BASE / "assets" / "logo_horizontal.png"
@@ -144,10 +150,10 @@ def construir_mensaje(correo: str, datos: A.DatosNacimiento, remitente: str,
 
 
 def conectar():
-    host = os.getenv("TAUTI_SMTP_HOST", "smtp.gmail.com")
-    puerto = int(os.getenv("TAUTI_SMTP_PORT", "465"))
-    usuario = os.getenv("TAUTI_SMTP_USER")
-    clave = os.getenv("TAUTI_SMTP_PASSWORD")
+    host = env("TAUTI_SMTP_HOST", "smtp.gmail.com")
+    puerto = int(env("TAUTI_SMTP_PORT", "465"))
+    usuario = env("TAUTI_SMTP_USER")
+    clave = env("TAUTI_SMTP_PASSWORD")
     if not usuario or not clave:
         sys.exit("Faltan TAUTI_SMTP_USER y/o TAUTI_SMTP_PASSWORD. Revisa tu archivo .env (mira .env.example).")
     contexto = ssl.create_default_context()
@@ -176,8 +182,8 @@ def main() -> None:
         print("No hay suscriptores activos todavía. Suscríbete desde la app con el botón 🔔.")
         return
 
-    usuario_env = os.getenv("TAUTI_SMTP_USER", "")
-    remitente = formataddr((os.getenv("TAUTI_REMITENTE", "TautiAstra by TautiData"), usuario_env or "tautiastra@localhost"))
+    usuario_env = env("TAUTI_SMTP_USER")
+    remitente = formataddr((env("TAUTI_REMITENTE", "TautiAstra by TautiData"), usuario_env or "tautiastra@localhost"))
 
     if args.vista_previa:
         carpeta = BASE / "salida_correos"
