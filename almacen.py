@@ -10,6 +10,9 @@ Las tablas de Supabase se crean con supabase_tablas.sql.
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -155,6 +158,62 @@ def cancelar(correo: str) -> bool:
     if encontrado:
         _escribir_json("suscriptores.json", lista)
     return encontrado
+
+
+def reactivar(correo: str) -> bool:
+    """Vuelve a activar una suscripción (por si alguien se dio de baja sin querer)."""
+    correo = correo.strip().lower()
+    if usando_supabase():
+        with _conectar() as con:
+            cur = con.execute("update public.suscriptores set activo = true, actualizado_en = now(), "
+                              "consentimiento_en = now() where correo = %s", [correo])
+            return cur.rowcount > 0
+    lista = _leer_json("suscriptores.json", [])
+    encontrado = False
+    for s in lista:
+        if s["correo"] == correo:
+            s["activo"] = True
+            encontrado = True
+    if encontrado:
+        _escribir_json("suscriptores.json", lista)
+    return encontrado
+
+
+# ---------------------------------------------------------------------------
+# Enlace de baja con un clic: ?baja=<correo codificado>&t=<firma>
+# La firma (HMAC) usa como llave TAUTI_BAJA_SECRETO o, si no existe, la misma
+# SUPABASE_DB_URL que ya tienen la app y GitHub Actions. Así nadie puede dar de
+# baja a otra persona inventándose el enlace.
+# ---------------------------------------------------------------------------
+def _llave_baja() -> bytes:
+    secreto = " ".join((os.getenv("TAUTI_BAJA_SECRETO") or os.getenv("SUPABASE_DB_URL") or "tautiastra-local").split())
+    return hashlib.sha256(("tautiastra-baja|" + secreto).encode()).digest()
+
+
+def _firma(correo: str) -> str:
+    return hmac.new(_llave_baja(), correo.encode(), hashlib.sha256).hexdigest()[:24]
+
+
+def parametros_baja(correo: str) -> dict:
+    correo = correo.strip().lower()
+    codigo = base64.urlsafe_b64encode(correo.encode()).decode().rstrip("=")
+    return {"baja": codigo, "t": _firma(correo)}
+
+
+def enlace_baja(correo: str, url_app: str) -> str:
+    p = parametros_baja(correo)
+    return f"{url_app.rstrip('/')}/?baja={p['baja']}&t={p['t']}"
+
+
+def verificar_baja(codigo: str, firma: str) -> str | None:
+    """Devuelve el correo si el enlace es auténtico, o None."""
+    try:
+        correo = base64.urlsafe_b64decode(codigo + "=" * (-len(codigo) % 4)).decode().strip().lower()
+    except Exception:
+        return None
+    if correo_valido(correo) and hmac.compare_digest(_firma(correo), (firma or "").strip()):
+        return correo
+    return None
 
 
 def listar_suscriptores(solo_activos: bool = True) -> list[dict]:

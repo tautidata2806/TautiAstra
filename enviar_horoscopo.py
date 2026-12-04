@@ -55,6 +55,8 @@ def env(nombre: str, defecto: str = "") -> str:
 LOGO_URL = env("TAUTI_LOGO_URL",
                "https://raw.githubusercontent.com/tautidata2806/tautiastra/main/assets/logo_horizontal.png")
 
+APP_URL = env("TAUTI_APP_URL", "https://tautiastra-ekkymspxz9kbktqyyehj23.streamlit.app")
+
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -63,7 +65,7 @@ def fecha_bonita(f: date) -> str:
     return f"{f.day} de {MESES[f.month - 1]} de {f.year}"
 
 
-def armar_html(nombre: str, h: dict, logo_src: str | None) -> str:
+def armar_html(nombre: str, h: dict, logo_src: str | None, url_baja: str = "") -> str:
     signo = h["signo_solar"]
     c = h["cancion"]
     logo = (f'<img src="{logo_src}" alt="TautiData" width="220" style="display:block;margin:0 auto 8px;">'
@@ -114,12 +116,13 @@ def armar_html(nombre: str, h: dict, logo_src: str | None) -> str:
 </td></tr>
 <tr><td style="padding:16px 28px 26px;border-top:1px solid #3b1d7a;text-align:center;font-size:12px;color:#8b7fb8;">
   Datos aceitosos para gente aceitosa ✦ TautiAstra by TautiData<br>
-  Si ya no quieres recibir estos correos, responde con la palabra "BAJA".
+  <a href="{html.escape(APP_URL)}" style="color:#a78bfa;">Abrir TautiAstra</a> ·
+  {f'<a href="{html.escape(url_baja)}" style="color:#a78bfa;">Darme de baja con un clic</a>' if url_baja else 'Si ya no quieres recibir estos correos, responde con la palabra "BAJA".'}
 </td></tr>
 </table></td></tr></table></body></html>"""
 
 
-def armar_texto(nombre: str, h: dict) -> str:
+def armar_texto(nombre: str, h: dict, url_baja: str = "") -> str:
     return "\n\n".join([
         f"¡Hola, {nombre}! Tu horóscopo aceitoso del {fecha_bonita(h['fecha'])}",
         h["intro"], *h["lineas"],
@@ -127,7 +130,8 @@ def armar_texto(nombre: str, h: dict) -> str:
         f"Dato aceitoso del día: {h['dato']}",
         f"🎧 Tu canción del día: {h['cancion']['titulo']} · {h['cancion']['artista']}\n"
         f"{h['cancion']['por_que']}\nYouTube: {h['cancion']['youtube']}\nSpotify: {h['cancion']['spotify']}",
-        "Datos aceitosos para gente aceitosa ✦ TautiData. Responde BAJA para dejar de recibirlo.",
+        "Datos aceitosos para gente aceitosa ✦ TautiData. "
+        + (f"Para darte de baja con un clic: {url_baja}" if url_baja else "Responde BAJA para dejar de recibirlo."),
     ])
 
 
@@ -144,15 +148,16 @@ def construir_mensaje(correo: str, datos: A.DatosNacimiento, remitente: str,
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain=correo_remitente.split("@")[-1])
     msg["Reply-To"] = correo_remitente
-    msg["List-Unsubscribe"] = f"<mailto:{correo_remitente}?subject=BAJA>"
-    msg.set_content(armar_texto(nombre, h))
+    url_baja = S.enlace_baja(correo, APP_URL) if APP_URL else ""
+    msg["List-Unsubscribe"] = (f"<{url_baja}>, " if url_baja else "") + f"<mailto:{correo_remitente}?subject=BAJA>"
+    msg.set_content(armar_texto(nombre, h, url_baja))
 
     # El logo va como imagen pública (desde GitHub) en lugar de adjunto: el
     # correo pesa mucho menos y Gmail lo muestra mejor.
     logo = BASE / "assets" / "logo_horizontal.png"
-    msg.add_alternative(armar_html(nombre, h, LOGO_URL or None), subtype="html")
+    msg.add_alternative(armar_html(nombre, h, LOGO_URL or None, url_baja), subtype="html")
     vista = armar_html(nombre, h, "data:image/png;base64," + base64.b64encode(logo.read_bytes()).decode()
-                       if logo.exists() else None)
+                       if logo.exists() else None, url_baja)
     return msg, vista, h["cancion"]
 
 

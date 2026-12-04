@@ -16,6 +16,8 @@ import streamlit as st
 import astro_core as A
 import interpretaciones as I
 import almacen as S
+import horoscopo_chino as CH
+import tarjeta as T
 
 BASE = Path(__file__).resolve().parent
 ASSETS = BASE / "assets"
@@ -106,6 +108,16 @@ def ver_politica():
     st.markdown(texto.replace("{contacto}", correo_contacto()).replace("{fecha}", "4 de diciembre de 2026"))
 
 
+def url_app() -> str:
+    import os
+    return os.getenv("TAUTI_APP_URL", "").strip() or "https://tautiastra-ekkymspxz9kbktqyyehj23.streamlit.app"
+
+
+@st.cache_data(show_spinner=False)
+def tarjeta_cache(nombre: str, sol: str, luna: str, asc: str, chino: dict, url: str) -> bytes:
+    return T.generar_tarjeta(nombre, {"sol": sol, "luna": luna, "ascendente": asc}, chino, url)
+
+
 @st.cache_data(show_spinner=False, ttl=3600)
 def buscar_lugar_cache(texto: str):
     return A.buscar_lugar(texto)
@@ -132,6 +144,55 @@ with col_logo:
 with col_tit:
     st.markdown('<div class="titulo-grad">TautiAstra ✦ tu carta astral</div>'
                 '<div class="lema">Datos aceitosos para gente aceitosa 🔮</div>', unsafe_allow_html=True)
+
+# ---------------------------------------------------------------------------
+# Baja con un clic (enlace que llega en cada correo: ?baja=...&t=...)
+# ---------------------------------------------------------------------------
+if "baja" in st.query_params:
+    correo_baja = S.verificar_baja(st.query_params.get("baja", ""), st.query_params.get("t", ""))
+    estado_baja = "invalido"
+    if correo_baja:
+        try:
+            S.cancelar(correo_baja)
+            estado_baja = "ok"
+        except Exception:
+            estado_baja = "error"
+    st.session_state.baja_info = (estado_baja, correo_baja)
+    st.query_params.clear()
+
+if "baja_info" in st.session_state:
+    estado_baja, correo_baja = st.session_state.baja_info
+    if estado_baja == "ok":
+        st.markdown(
+            f'<div class="card"><div class="etq">Suscripción cancelada</div>'
+            f'<div class="signo">Listo, te diste de baja 👋</div>'
+            f'<p>No te enviaremos más horóscopos a <b>{correo_baja}</b>. Gracias por leernos. '
+            f'Las estrellas siguen aquí cuando quieras volver ✨</p></div>',
+            unsafe_allow_html=True,
+        )
+        c_re, c_ok, _ = st.columns([1.6, 0.7, 2.2])
+        if c_re.button("Me arrepentí, volver a suscribirme", key="reactivar"):
+            try:
+                S.reactivar(correo_baja)
+                st.session_state.baja_info = ("reactivado", correo_baja)
+            except Exception:
+                st.session_state.baja_info = ("error", correo_baja)
+            st.rerun()
+        if c_ok.button("Cerrar", key="cerrar_baja", width="stretch"):
+            del st.session_state.baja_info
+            st.rerun()
+    elif estado_baja == "reactivado":
+        st.success(f"¡Volviste! 🌙 Mañana te llega otra vez tu horóscopo a {correo_baja}.")
+        del st.session_state.baja_info
+    elif estado_baja == "error":
+        st.error("No pude procesar la baja en este momento. Intenta de nuevo en un rato o responde "
+                 "\"BAJA\" al correo y lo hacemos a mano.")
+        del st.session_state.baja_info
+    else:
+        st.warning("Ese enlace de baja no es válido o está incompleto. Puedes darte de baja desde la 🔔 "
+                   "de arriba o respondiendo \"BAJA\" a cualquier correo.")
+        del st.session_state.baja_info
+    st.write("")
 
 # ---------------------------------------------------------------------------
 # Barra lateral: datos de nacimiento
@@ -308,8 +369,27 @@ else:
                 unsafe_allow_html=True,
             )
 
+    # Horóscopo chino (animal + elemento, respetando el Año Nuevo Chino)
+    ch = CH.signo_chino(date(d.anio, d.mes, d.dia))
+    inicio, fin = ch["periodo"]
+    nota_cny = ""
+    if ch["antes_del_año_nuevo"]:
+        nota_cny = (f"<br><small style='color:#a5b4fc;'>Ojo: naciste antes del Año Nuevo Chino de {d.anio}, "
+                    f"así que te toca el animal de {ch['anio_chino']} y no el de {d.anio}.</small>")
+    periodo = (f"Año del {ch['animal']}: del {inicio:%d/%m/%Y} al {fin:%d/%m/%Y}" if inicio and fin
+               else f"Año chino {ch['anio_chino']}")
     st.write("")
-    tab_carta, tab_lectura, tab_hoy = st.tabs(["🌌 Tu carta", "📖 Lectura completa", "🔮 Horóscopo de hoy"])
+    st.markdown(
+        f'<div class="card"><div class="etq">🏮 Horóscopo chino · {periodo}</div>'
+        f'<div class="signo"><span>{ch["emoji"]}</span>{ch["titulo"]} {ch["emoji_elemento"]}</div>'
+        f'<p>{ch["texto"]} {ch["texto_elemento"]}<br>'
+        f'<b style="color:#7dd3fc;">Haces match con:</b> {ch["compatibles"]}{nota_cny}</p></div>',
+        unsafe_allow_html=True,
+    )
+
+    st.write("")
+    tab_carta, tab_lectura, tab_hoy, tab_historia = st.tabs(
+        ["🌌 Tu carta", "📖 Lectura completa", "🔮 Horóscopo de hoy", "📲 Para tu historia"])
 
     with tab_carta:
         st.markdown(f'<div class="rueda"><img src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}"></div>',
@@ -369,6 +449,20 @@ else:
         b1.link_button("▶️ Escuchar en YouTube", c["youtube"], width="stretch")
         b2.link_button("🟢 Abrir en Spotify", c["spotify"], width="stretch")
         st.caption("¿Lo quieres cada mañana en tu correo, con canción incluida? Toca la 🔔 de arriba.")
+
+    with tab_historia:
+        png = tarjeta_cache(d.nombre, L["trio"]["sol"]["signo"], L["trio"]["luna"]["signo"],
+                            L["trio"]["ascendente"]["signo"],
+                            {k: v for k, v in ch.items() if k in ("titulo", "archivo")}, url_app())
+        c_img, c_txt = st.columns([1, 2], vertical_alignment="center")
+        c_img.image(png, width=300)
+        with c_txt:
+            st.markdown("#### Presume tu cielo en Instagram ✨")
+            st.markdown("Tu tarjeta ya viene en tamaño historia (1080×1920) con tu Sol, Luna, Ascendente y "
+                        "tu animal del horóscopo chino. Descárgala y súbela tal cual.")
+            st.download_button("📲 Descargar para historia", png, width="stretch",
+                               file_name=f"tautiastra_{d.nombre.replace(' ', '_')}.png", mime="image/png")
+            st.caption("Tip: etiqueta a tus amigos para que calculen la suya 😉")
 
 _, c_pol, _ = st.columns([2, 1, 2])
 if c_pol.button("📄 Política de tratamiento de datos", type="tertiary", key="pol_pie", width="stretch"):

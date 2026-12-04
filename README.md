@@ -9,8 +9,10 @@ App en **Python + Streamlit** que:
 3. Muestra la **lectura**: Sol, Luna y Ascendente, cada planeta en su signo y casa, aspectos destacados, elemento dominante y fase lunar.
 4. Muestra el **horóscopo de hoy**, calculado con los tránsitos del día sobre *tu* carta (no es genérico por signo).
    Incluye **🎧 tu canción del día**: se elige según el elemento de la Luna de hoy y si tus tránsitos están armoniosos o tensos, sale de un catálogo de 386 canciones, **nunca se le repite a un suscriptor** hasta que haya escuchado todo el catálogo (casi un año), y trae enlaces a YouTube y Spotify (sin claves ni APIs).
-6. Guarda en **Supabase (PostgreSQL)** cada carta calculada (si la persona acepta) y los suscriptores, para que hagas analítica.
-5. Tiene una **campanita 🔔** para suscribirse con el correo y recibir ese horóscopo **todos los días por email**.
+5. Muestra tu **horóscopo chino** (animal + elemento), respetando la fecha del Año Nuevo Chino: si naciste en enero o principios de febrero, te toca el animal del año anterior.
+6. Pestaña **📲 Para tu historia**: genera una tarjeta vertical (1080×1920) con Sol, Luna, Ascendente y animal chino, lista para subir a Instagram.
+7. Guarda en **Supabase (PostgreSQL)** cada carta calculada (si la persona acepta) y los suscriptores, para que hagas analítica.
+8. Tiene una **campanita 🔔** para suscribirse con el correo y recibir ese horóscopo **todos los días por email**.
 
 ## Archivos
 
@@ -21,6 +23,8 @@ App en **Python + Streamlit** que:
 | `interpretaciones.py` | **Todos los textos** de la lectura. Edítalo para cambiar el tono. |
 | `almacen.py` | Guarda cartas, suscriptores y canciones enviadas: en Supabase si hay `SUPABASE_DB_URL`, si no en `data/`. |
 | `supabase_tablas.sql` | Crea las tablas y vistas en Supabase (pégalo en el SQL Editor). |
+| `horoscopo_chino.py` | Animal y elemento chino, con la tabla de fechas del Año Nuevo Chino 1900–2100. |
+| `tarjeta.py` | Dibuja la tarjeta para historias de Instagram (usa `assets/fuentes/` y `assets/chino/`). |
 | `assets/canciones.csv` | Catálogo de canciones del día (edítalo en Excel). |
 | `suscriptores.py` | Archivo antiguo, ya no se usa (puedes borrarlo). |
 | `enviar_horoscopo.py` | Script que envía el correo diario. |
@@ -73,6 +77,8 @@ python enviar_horoscopo.py                  # envío real a todos los suscriptor
 ```
 
 El script no envía dos veces el mismo día a la misma persona (usa `--forzar` si quieres reenviar).
+
+Cada correo trae un enlace **"Darme de baja con un clic"**. Abre la app, desactiva a la persona en Supabase y le muestra la confirmación (con botón para arrepentirse). El enlace va firmado con una llave que sale de tu `SUPABASE_DB_URL`, así que nadie puede dar de baja a otra persona inventándose el enlace. Para eso, la `SUPABASE_DB_URL` de los Secrets de GitHub y la de Streamlit deben ser idénticas.
 
 ### b) Algo que lo corra todos los días
 

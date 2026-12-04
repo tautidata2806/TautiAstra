@@ -5,3 +5,4 @@ geopy>=2.4               # buscar el lugar de nacimiento (OpenStreetMap)
 timezonefinder>=6.5      # zona horaria a partir de las coordenadas
 python-dotenv>=1.0       # leer credenciales del archivo .env
 psycopg[binary]>=3.2     # conexión a Supabase (PostgreSQL)
+pillow>=10
