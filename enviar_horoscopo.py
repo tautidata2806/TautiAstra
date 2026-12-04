@@ -168,9 +168,11 @@ def main() -> None:
     args = ap.parse_args()
 
     hoy = date.today().isoformat()
+    if os.getenv("GITHUB_ACTIONS") and not S.usando_supabase():
+        sys.exit("Falta el secreto SUPABASE_DB_URL en GitHub (Settings → Secrets and variables → Actions).")
     activos = S.listar_suscriptores()
     print(f"Base de datos: {'Supabase' if S.usando_supabase() else 'local (carpeta data/)'} · {len(activos)} suscriptor(es) activo(s)")
-    if not activos:
+    if not activos and not args.prueba:
         print("No hay suscriptores activos todavía. Suscríbete desde la app con el botón 🔔.")
         return
 
@@ -191,13 +193,18 @@ def main() -> None:
     srv, usuario = conectar()
     try:
         if args.prueba:
-            s = activos[0]
-            msg, _, _ = construir_mensaje(usuario, A.DatosNacimiento.from_dict(s["datos"]), remitente)
+            if activos:
+                datos, origen = A.DatosNacimiento.from_dict(activos[0]["datos"]), f"los datos de {activos[0]['correo']}"
+            else:  # sin suscriptores aún: usamos una persona de ejemplo
+                datos = A.DatosNacimiento("Laura Aceitosa", 1997, 3, 21, 8, 15, "Medellín, Colombia",
+                                          6.2442, -75.5812, "America/Bogota", "CO")
+                origen = "una persona de ejemplo"
+            msg, _, _ = construir_mensaje(usuario, datos, remitente)
             srv.send_message(msg)
-            print(f"Correo de prueba enviado a {usuario} (con los datos de {s['correo']}).")
+            print(f"Correo de prueba enviado a {usuario} (con {origen}).")
             return
 
-        enviados = 0
+        enviados = errores = 0
         for s in activos:
             if s.get("ultimo_envio") == hoy and not args.forzar:
                 print(f"Ya enviado hoy: {s['correo']}")
@@ -210,10 +217,13 @@ def main() -> None:
                 enviados += 1
                 print(f"✔ Enviado a {s['correo']}")
             except Exception as e:  # sigue con los demás si uno falla
+                errores += 1
                 print(f"✘ Error con {s['correo']}: {e}")
-        print(f"Listo: {enviados} correo(s) enviado(s).")
+        print(f"Listo: {enviados} correo(s) enviado(s), {errores} error(es).")
     finally:
         srv.quit()
+    if errores:
+        sys.exit(1)  # así GitHub marca la ejecución en rojo y te avisa
 
 
 if __name__ == "__main__":

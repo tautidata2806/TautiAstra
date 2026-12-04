@@ -84,9 +84,14 @@ El correo sale solo si **algo ejecuta el script diariamente**. Opciones:
   ```
   O hazlo a mano en el *Programador de tareas* → *Crear tarea básica* → Diariamente → Iniciar programa → `enviar_horoscopo.bat`.
   Ojo: el PC tiene que estar **encendido** a esa hora (si estaba apagado, en las propiedades de la tarea marca *"Ejecutar la tarea lo antes posible si se perdió un inicio programado"*). El resultado queda en `envios.log`.
-- **En la nube (si quieres que funcione con el PC apagado o que otras personas se suscriban):** subir la app a Streamlit Community Cloud, Render o un servidor pequeño, y el envío con GitHub Actions (cron) o un cron del servidor. En ese caso los suscriptores deben guardarse en una base de datos (Google Sheets, Supabase, etc.), porque el JSON local no sobrevive en esos servicios. Es el siguiente paso natural si la quieres pública.
+- **En la nube con GitHub Actions (lo que usamos):** el archivo `.github/workflows/horoscopo_diario.yml` envía los correos **todos los días a las 7:00 a. m. (Colombia)** sin que tu PC esté prendido. Lee los suscriptores y el historial de canciones desde Supabase. Para activarlo:
+  1. En tu repositorio de GitHub: **Add file → Create new file**. En el nombre escribe exactamente `.github/workflows/horoscopo_diario.yml` (al escribir `/` GitHub crea las carpetas), pega el contenido del archivo y dale **Commit changes**.
+  2. **Settings → Secrets and variables → Actions → New repository secret**. Crea estos 6, con los mismos valores de tu `.env`: `TAUTI_SMTP_HOST`, `TAUTI_SMTP_PORT`, `TAUTI_SMTP_USER`, `TAUTI_SMTP_PASSWORD`, `TAUTI_REMITENTE` y `SUPABASE_DB_URL`.
+  3. Pestaña **Actions** → *Horóscopo diario* → **Run workflow** → modo `prueba`. Te debe llegar un correo. Desde ahí sale solo cada mañana.
+  4. Si algo falla, la ejecución queda en rojo en *Actions* y GitHub te avisa por correo.
+  Notas: GitHub puede arrancar con 10 a 30 minutos de retraso. En repositorios públicos, pausa las tareas programadas si pasan 60 días sin cambios en el repo; si pasa, la reactivas en Actions con un clic.
 
-Mientras la app corra solo en tu PC, **solo tú (o quien use tu PC) puede suscribirse**. Para que tus seguidores se suscriban desde su celular, la app tiene que estar publicada en internet.
+La app publicada en Streamlit Community Cloud permite que cualquiera se suscriba desde el celular. Allá las credenciales van en *Secrets* (no en `.env`).
 
 ## 3. Base de datos en Supabase
 

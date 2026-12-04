@@ -1,0 +1,58 @@
+# Envía el horóscopo diario de TautiAstra todos los días a las 7:00 a. m. (hora Colombia).
+# GitHub usa hora UTC: 7:00 a. m. en Bogotá (UTC-5) = 12:00 UTC.
+# Ojo: GitHub a veces arranca las tareas programadas con 10-30 minutos de retraso.
+
+name: Horóscopo diario
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:        # botón "Run workflow" para probarlo a mano
+    inputs:
+      modo:
+        description: "normal = envío real · prueba = solo a tu correo · forzar = reenviar aunque ya se haya enviado hoy"
+        required: true
+        default: "normal"
+        type: choice
+        options: [normal, prueba, forzar]
+
+concurrency:
+  group: horoscopo-diario
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Enviar horóscopos
+        env:
+          TAUTI_SMTP_HOST: ${{ secrets.TAUTI_SMTP_HOST }}
+          TAUTI_SMTP_PORT: ${{ secrets.TAUTI_SMTP_PORT }}
+          TAUTI_SMTP_USER: ${{ secrets.TAUTI_SMTP_USER }}
+          TAUTI_SMTP_PASSWORD: ${{ secrets.TAUTI_SMTP_PASSWORD }}
+          TAUTI_REMITENTE: ${{ secrets.TAUTI_REMITENTE }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          TZ: America/Bogota
+          PYTHONUTF8: "1"
+        run: |
+          MODO="${{ github.event.inputs.modo || 'normal' }}"
+          if [ "$MODO" = "prueba" ]; then
+            python enviar_horoscopo.py --prueba
+          elif [ "$MODO" = "forzar" ]; then
+            python enviar_horoscopo.py --forzar
+          else
+            python enviar_horoscopo.py
+          fi
