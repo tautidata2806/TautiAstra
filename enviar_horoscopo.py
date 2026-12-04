@@ -23,7 +23,7 @@ import ssl
 import sys
 from datetime import date
 from email.message import EmailMessage
-from email.utils import formataddr, make_msgid
+from email.utils import formataddr, formatdate, make_msgid, parseaddr
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -51,6 +51,9 @@ def env(nombre: str, defecto: str = "") -> str:
     sobrantes (pasa mucho al pegar valores en los Secrets de GitHub)."""
     return " ".join((os.getenv(nombre) or defecto).split())
 
+
+LOGO_URL = env("TAUTI_LOGO_URL",
+               "https://raw.githubusercontent.com/tautidata2806/tautiastra/main/assets/logo_horizontal.png")
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
@@ -136,14 +139,18 @@ def construir_mensaje(correo: str, datos: A.DatosNacimiento, remitente: str,
     msg["Subject"] = f"{I.emoji_signo(h['signo_solar'])} Tu horóscopo aceitoso de hoy, {nombre}"
     msg["From"] = remitente
     msg["To"] = correo.strip()
+    # Encabezados que ayudan a no caer en spam (fecha, id único y cómo darse de baja).
+    correo_remitente = parseaddr(remitente)[1] or "tautiastra@localhost"
+    msg["Date"] = formatdate(localtime=True)
+    msg["Message-ID"] = make_msgid(domain=correo_remitente.split("@")[-1])
+    msg["Reply-To"] = correo_remitente
+    msg["List-Unsubscribe"] = f"<mailto:{correo_remitente}?subject=BAJA>"
     msg.set_content(armar_texto(nombre, h))
 
+    # El logo va como imagen pública (desde GitHub) en lugar de adjunto: el
+    # correo pesa mucho menos y Gmail lo muestra mejor.
     logo = BASE / "assets" / "logo_horizontal.png"
-    cid = make_msgid(domain="tautidata.local")[1:-1] if logo.exists() else None
-    cuerpo = armar_html(nombre, h, f"cid:{cid}" if cid else None)
-    msg.add_alternative(cuerpo, subtype="html")
-    if cid:
-        msg.get_payload()[1].add_related(logo.read_bytes(), maintype="image", subtype="png", cid=f"<{cid}>")
+    msg.add_alternative(armar_html(nombre, h, LOGO_URL or None), subtype="html")
     vista = armar_html(nombre, h, "data:image/png;base64," + base64.b64encode(logo.read_bytes()).decode()
                        if logo.exists() else None)
     return msg, vista, h["cancion"]
