@@ -5,9 +5,6 @@ backgroundColor = "#0b0620"
 secondaryBackgroundColor = "#1d0e45"
 textColor = "#ede9fe"
 
-[server]
-headless = false
-
 [browser]
 gatherUsageStats = false
 
