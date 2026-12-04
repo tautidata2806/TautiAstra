@@ -114,6 +114,10 @@ def armar_html(nombre: str, h: dict, logo_src: str | None, url_baja: str = "") -
     <a href="{html.escape(c["spotify"])}" style="display:inline-block;background:#0ea5e9;color:#fff;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:10px;">Spotify</a>
   </div>
 </td></tr>
+<tr><td style="padding:0 28px 26px;text-align:center;">
+  <a href="{html.escape(APP_URL)}" style="display:inline-block;background:linear-gradient(90deg,#8b2cf5,#0ea5e9);background-color:#8b2cf5;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:13px 26px;border-radius:12px;">✨ Abrir TautiAstra</a>
+  <div style="color:#a5b4fc;font-size:13px;margin-top:8px;">Mira tu carta completa, tu horóscopo chino y descarga tu tarjeta para historias</div>
+</td></tr>
 <tr><td style="padding:16px 28px 26px;border-top:1px solid #3b1d7a;text-align:center;font-size:12px;color:#8b7fb8;">
   Datos aceitosos para gente aceitosa ✦ TautiAstra by TautiData<br>
   <a href="{html.escape(APP_URL)}" style="color:#a78bfa;">Abrir TautiAstra</a> ·
@@ -130,6 +134,7 @@ def armar_texto(nombre: str, h: dict, url_baja: str = "") -> str:
         f"Dato aceitoso del día: {h['dato']}",
         f"🎧 Tu canción del día: {h['cancion']['titulo']} · {h['cancion']['artista']}\n"
         f"{h['cancion']['por_que']}\nYouTube: {h['cancion']['youtube']}\nSpotify: {h['cancion']['spotify']}",
+        f"✨ Abre TautiAstra: {APP_URL}",
         "Datos aceitosos para gente aceitosa ✦ TautiData. "
         + (f"Para darte de baja con un clic: {url_baja}" if url_baja else "Responde BAJA para dejar de recibirlo."),
     ])

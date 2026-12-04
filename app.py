@@ -208,11 +208,17 @@ with st.sidebar:
     st.markdown("**Fecha de nacimiento**")
     c_dia, c_mes = st.columns([1, 1.7])
     anios = list(range(date.today().year, 1899, -1))
-    mes_n = c_mes.selectbox("Mes", range(1, 13), index=5, format_func=lambda m: MESES_ES[m - 1])
-    anio_n = st.selectbox("Año", anios, index=anios.index(1995))
+    # Ojo: las opciones de cada lista NO pueden cambiar según lo elegido. Si cambian,
+    # Streamlit reinicia el widget y el día volvía a 15 al cambiar el mes.
+    dia_n = c_dia.selectbox("Día", list(range(1, 32)), index=14, key="dia_nac")
+    mes_n = c_mes.selectbox("Mes", list(range(1, 13)), index=5, format_func=lambda m: MESES_ES[m - 1],
+                            key="mes_nac")
+    anio_n = st.selectbox("Año", anios, index=anios.index(1995), key="anio_nac")
     dias_mes = calendar.monthrange(anio_n, mes_n)[1]
-    dia_n = c_dia.selectbox("Día", range(1, dias_mes + 1), index=min(14, dias_mes - 1))
-    fecha = min(date(anio_n, mes_n, dia_n), date.today())
+    fecha_ok = dia_n <= dias_mes
+    if not fecha_ok:
+        st.warning(f"{MESES_ES[mes_n - 1]} de {anio_n} solo tiene {dias_mes} días. Revisa el día 🙃")
+    fecha = min(date(anio_n, mes_n, min(dia_n, dias_mes)), date.today())
     hora = st.time_input("Hora de nacimiento", value=time(12, 0), step=60,
                          help="Entre más exacta, mejor el ascendente y las casas. Si no la sabes, deja 12:00.")
 
@@ -258,7 +264,9 @@ if calcular_btn:
         lugar = {"etiqueta": lugar_txt.strip() or f"{lat_m:.2f}, {lng_m:.2f}", "lat": lat_m, "lng": lng_m, "tz": tz, "pais": ""}
     else:
         lugar = lugar_sel
-    if not lugar:
+    if not fecha_ok:
+        st.sidebar.error("La fecha de nacimiento no existe. Corrige el día antes de calcular.")
+    elif not lugar:
         st.sidebar.warning("Primero busca y elige tu lugar de nacimiento (o usa coordenadas manuales).")
     else:
         datos = A.DatosNacimiento(

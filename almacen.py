@@ -91,21 +91,33 @@ def _escribir_json(nombre: str, contenido) -> None:
 # ---------------------------------------------------------------------------
 # API que usan app.py y enviar_horoscopo.py
 # ---------------------------------------------------------------------------
-def registrar_carta(datos: dict, resumen: dict) -> None:
+def registrar_carta(datos: dict, resumen: dict) -> bool:
     """Guarda una carta calculada. `resumen` trae signo_sol, signo_luna,
-    signo_ascendente y elemento_dominante."""
+    signo_ascendente y elemento_dominante.
+    Si la misma persona (mismo nombre, fecha, hora y lugar) ya estaba guardada,
+    no se repite la fila. Devuelve True si guardó una fila nueva."""
     fila = {**_fila_nacimiento(datos), **resumen}
     if usando_supabase():
         cols = list(fila)
         with _conectar() as con:
-            con.execute(
-                f"insert into public.cartas_calculadas ({', '.join(cols)}) values ({', '.join(['%s'] * len(cols))})",
-                [fila[c] for c in cols],
+            cur = con.execute(
+                f"insert into public.cartas_calculadas ({', '.join(cols)}) "
+                f"select {', '.join(['%s'] * len(cols))} where not exists ("
+                "select 1 from public.cartas_calculadas where lower(coalesce(nombre, '')) = lower(%s) "
+                "and fecha_nacimiento = %s and hora_nacimiento = %s "
+                "and round(lat::numeric, 3) = round(%s::numeric, 3) and round(lng::numeric, 3) = round(%s::numeric, 3))",
+                [fila[c] for c in cols] + [fila["nombre"] or "", fila["fecha_nacimiento"], fila["hora_nacimiento"],
+                                           fila["lat"], fila["lng"]],
             )
-    else:
-        cartas = _leer_json("cartas.json", [])
-        cartas.append({"creado_en": datetime.now().isoformat(timespec="seconds"), **fila})
-        _escribir_json("cartas.json", cartas)
+            return cur.rowcount > 0
+    cartas = _leer_json("cartas.json", [])
+    clave = lambda f: ((f.get("nombre") or "").lower(), str(f["fecha_nacimiento"]), str(f["hora_nacimiento"]),
+                       round(f["lat"], 3), round(f["lng"], 3))
+    if any(clave(c) == clave(fila) for c in cartas):
+        return False
+    cartas.append({"creado_en": datetime.now().isoformat(timespec="seconds"), **fila})
+    _escribir_json("cartas.json", cartas)
+    return True
 
 
 def agregar_suscriptor(correo: str, datos: dict, resumen: dict) -> str:
