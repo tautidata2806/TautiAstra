@@ -6,6 +6,7 @@ Correr desde Positron (terminal):  streamlit run app.py
 from __future__ import annotations
 
 import base64
+import calendar
 import random
 from datetime import date, time
 from pathlib import Path
@@ -119,8 +120,17 @@ with st.sidebar:
     st.markdown("**¡Hola! Soy Tauti.** Dame tus datos de nacimiento y te leo las estrellas con datos 📊✨")
 
     nombre = st.text_input("Tu nombre", placeholder="Ej: Ana Aceitosa")
-    fecha = st.date_input("Fecha de nacimiento", value=date(1995, 6, 15), min_value=date(1900, 1, 1),
-                          max_value=date.today(), format="DD/MM/YYYY")
+    # Día / mes / año por separado: el calendario de Streamlit solo deja ver ±10 años.
+    MESES_ES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto",
+                "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+    st.markdown("**Fecha de nacimiento**")
+    c_dia, c_mes = st.columns([1, 1.7])
+    anios = list(range(date.today().year, 1899, -1))
+    mes_n = c_mes.selectbox("Mes", range(1, 13), index=5, format_func=lambda m: MESES_ES[m - 1])
+    anio_n = st.selectbox("Año", anios, index=anios.index(1995))
+    dias_mes = calendar.monthrange(anio_n, mes_n)[1]
+    dia_n = c_dia.selectbox("Día", range(1, dias_mes + 1), index=min(14, dias_mes - 1))
+    fecha = min(date(anio_n, mes_n, dia_n), date.today())
     hora = st.time_input("Hora de nacimiento", value=time(12, 0), step=60,
                          help="Entre más exacta, mejor el ascendente y las casas. Si no la sabes, deja 12:00.")
 
