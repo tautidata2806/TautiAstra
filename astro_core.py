@@ -270,7 +270,7 @@ def horoscopo_del_dia(d: DatosNacimiento, fecha: date | None = None, semilla_ext
         "lineas": lineas,
         "color": rng.choice(I.COLORES_SUERTE),
         "numero": rng.randint(1, 99),
-        "dato": I.dato_del_dia(fecha),
+        "dato": I.dato_del_dia(fecha, f"{d.nombre}|{semilla_extra}"),
         "cancion": cancion_del_dia(luna_hoy, aspectos_usados, rng, canciones_previas),
     }
 

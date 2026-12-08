@@ -218,9 +218,22 @@ def _cargar_datos_aceitosos() -> dict:
 DATOS_DEL_AÑO = _cargar_datos_aceitosos()
 
 
-def dato_del_dia(fecha) -> str:
-    """El dato aceitoso de esa fecha: el mismo para todos ese día y ninguno se repite en el año."""
-    return DATOS_DEL_AÑO.get((fecha.month, fecha.day)) or DATOS_ACEITOSOS[fecha.toordinal() % len(DATOS_ACEITOSOS)]
+def dato_del_dia(fecha, persona: str = "") -> str:
+    """Dato aceitoso de esa fecha para esa persona.
+
+    Cada persona tiene su propio orden aleatorio de las 366 frases para cada año
+    (sale de su correo/nombre + el año), así que dos personas ven frases distintas
+    el mismo día y a nadie se le repite una frase dentro del mismo año."""
+    import hashlib
+    import random
+    from datetime import date
+
+    frases = [DATOS_DEL_AÑO[k] for k in sorted(DATOS_DEL_AÑO)] or DATOS_ACEITOSOS
+    semilla = int(hashlib.sha256(f"{fecha.year}|{persona.strip().lower()}".encode()).hexdigest(), 16)
+    orden = list(range(len(frases)))
+    random.Random(semilla).shuffle(orden)
+    dia = date(2024, fecha.month, fecha.day).timetuple().tm_yday - 1  # 0..365, el 29 de feb incluido
+    return frases[orden[dia % len(orden)]]
 
 
 def _cargar_canciones() -> dict:
