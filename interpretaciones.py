@@ -200,6 +200,29 @@ def emoji_signo(clave: str) -> str:
 # tus tránsitos: "fluye" (días armoniosos) o "reto" (días con fricción).
 # El catálogo vive en assets/canciones.csv (columnas: elemento, tono, artista,
 # cancion). Ábrelo en Excel o Positron y agrega todas las filas que quieras.
+def _cargar_datos_aceitosos() -> dict:
+    """Una frase distinta para cada día del año (assets/datos_aceitosos.csv: mes, dia, frase)."""
+    import csv
+    from pathlib import Path
+
+    ruta = Path(__file__).resolve().parent / "assets" / "datos_aceitosos.csv"
+    frases: dict = {}
+    if ruta.exists():
+        with open(ruta, encoding="utf-8-sig", newline="") as f:
+            for fila in csv.DictReader(f):
+                if (fila.get("frase") or "").strip():
+                    frases[(int(fila["mes"]), int(fila["dia"]))] = fila["frase"].strip()
+    return frases
+
+
+DATOS_DEL_AÑO = _cargar_datos_aceitosos()
+
+
+def dato_del_dia(fecha) -> str:
+    """El dato aceitoso de esa fecha: el mismo para todos ese día y ninguno se repite en el año."""
+    return DATOS_DEL_AÑO.get((fecha.month, fecha.day)) or DATOS_ACEITOSOS[fecha.toordinal() % len(DATOS_ACEITOSOS)]
+
+
 def _cargar_canciones() -> dict:
     import csv
     from pathlib import Path

@@ -133,6 +133,7 @@ with psycopg.connect(os.environ["SUPABASE_DB_URL"]) as con:
 ## 4. Personalizar
 
 - Textos y tono: `interpretaciones.py` (signos, planetas, casas, aspectos, consejos, colores de la suerte y "datos aceitosos").
+- Dato aceitoso del día: `assets/datos_aceitosos.csv` (una frase por cada día del año, columnas `mes, dia, frase`; cámbialas en Excel y guarda como CSV UTF-8).
 - Canciones del día: `assets/canciones.csv`. Cada fila es `elemento, tono, artista, cancion`, con elemento = Fuego/Tierra/Aire/Agua y tono = fluye (días armoniosos) o reto (días con fricción). Agrega todas las filas que quieras y guarda como **CSV UTF-8**. Entre más canciones, más tiempo pasa sin repetir.
 - Colores y estilo: el bloque `<style>` al inicio de `app.py` y `.streamlit/config.toml`.
 - Correo: la función `armar_html` en `enviar_horoscopo.py`.

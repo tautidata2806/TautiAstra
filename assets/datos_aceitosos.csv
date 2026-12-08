@@ -1,0 +1,367 @@
+﻿mes,dia,frase
+1,1,Un dato limpio vale más que mil gráficos bonitos.
+1,2,"Si no lo puedes medir, al menos ponle un buen nombre a la variable."
+1,3,Hoy es buen día para comentar tu código. Tu yo del futuro te lo agradecerá.
+1,4,"La correlación no es causalidad, pero sí es buen chisme."
+1,5,"Guarda tu trabajo. Ahora. Sí, ahora."
+1,6,El outlier de hoy puede ser el insight de mañana.
+1,7,"Menos pestañas abiertas, más claridad mental."
+1,8,Un buen promedio esconde historias: mira la distribución.
+1,9,Hidrátate como si fueras un servidor en producción.
+1,10,Documenta hoy lo que mañana jurarás que ibas a recordar.
+1,11,Los datos aceitosos fluyen mejor cuando duermes bien.
+1,12,"No hay pregunta tonta, solo queries sin WHERE."
+1,13,"Antes de sacar conclusiones, revisa los nulos."
+1,14,Tu energía también tiene límite de memoria: reinicia con una siesta.
+1,15,"Un gráfico de torta con 14 porciones no es un gráfico, es una pizza confundida."
+1,16,"Hoy suelta lo que no suma: personas, hábitos y columnas vacías."
+1,17,El mejor backup es el que hiciste antes de necesitarlo.
+1,18,"Pregunta dos veces, filtra una."
+1,19,"Si todo es prioridad, nada es prioridad. Ordena tu lista por impacto."
+1,20,Las metas sin fecha son deseos con buena ortografía.
+1,21,Celebra los pequeños avances: también cuentan en el acumulado.
+1,22,"Hoy no te compares con el promedio, compárate con tu versión de ayer."
+1,23,"Un café, una lista y cero excusas."
+1,24,Pon a tus amigos en modo producción: los que siempre responden.
+1,25,"Cuando dudes, haz un histograma."
+1,26,"La intuición es un modelo entrenado con tu experiencia. Escúchala, pero valídala."
+1,27,No borres los datos crudos. Nunca. Jamás.
+1,28,Hoy es buen día para pedir ayuda: nadie depura solo.
+1,29,Lo que no se agenda no existe.
+1,30,"Tu racha empieza hoy, no el lunes."
+1,31,Un buen título ahorra tres párrafos de explicación.
+2,1,Dale cariño a tu espalda: ajusta la silla.
+2,2,Los ejes que no empiezan en cero también mienten con cara seria.
+2,3,Responde ese mensaje pendiente. Ya sabes cuál.
+2,4,"El universo es grande, pero tu lista de pendientes no tiene que serlo."
+2,5,"Menos reuniones, más resultados."
+2,6,"Si te equivocas, haz commit del aprendizaje."
+2,7,Hoy brilla como dashboard recién actualizado.
+2,8,La paciencia también es una habilidad técnica.
+2,9,"Respira profundo: inhala datos, exhala estrés."
+2,10,"No necesitas más datos, necesitas mejores preguntas."
+2,11,Una caminata de diez minutos arregla más bugs de los que crees.
+2,12,Ponle nombre a tus archivos como si alguien más los fuera a abrir mañana.
+2,13,Final_final_v3_ahora_sí.xlsx no es un sistema de versiones.
+2,14,Habla bonito de ti: tu cerebro también lee los logs.
+2,15,Hoy agradece a alguien que te enseñó algo.
+2,16,Un no a tiempo vale más que un sí a medias.
+2,17,"Las estrellas tardan años en llegar con su luz, tú también puedes tomarte tu tiempo."
+2,18,Mira la mediana cuando el promedio se ponga dramático.
+2,19,Apaga notificaciones una hora y mira lo que pasa.
+2,20,Las ideas buenas llegan en la ducha. Ten a mano dónde anotarlas.
+2,21,El orden de tu escritorio es el índice de tu cabeza.
+2,22,Pequeñas mejoras diarias suman un 37x en un año. Ese es el poder del interés compuesto.
+2,23,"Hoy prueba algo nuevo, aunque sea un atajo de teclado."
+2,24,"Ctrl+Z existe en el computador; en la vida, mejor piensa antes de enviar."
+2,25,Tu red de apoyo es tu mejor base de datos relacional.
+2,26,"Hoy toca limpiar: la nevera, el correo o el dataset."
+2,27,El dato sin contexto es solo un número solitario.
+2,28,Dormir también es productivo.
+2,29,El año bisiesto existe porque la Tierra tarda unos 365 días y 6 horas en dar la vuelta al Sol. Aprovecha este día extra.
+3,1,"Si un gráfico necesita leyenda de 10 colores, necesita otra idea."
+3,2,"Busca el patrón, pero no inventes uno."
+3,3,Tu valor no depende de cuántos likes tuvo tu última publicación.
+3,4,Haz una cosa a la vez: tu cerebro no es multihilo.
+3,5,Escribe tres cosas buenas de hoy antes de dormir.
+3,6,"La primera versión no tiene que ser perfecta, tiene que existir."
+3,7,Revisa tus suscripciones: quizás estás pagando algo que no usas.
+3,8,Hoy ponle sal a la vida y validación a los formularios.
+3,9,Lo simple escala mejor.
+3,10,Un buen análisis empieza por entender quién lo va a leer.
+3,11,Agenda tiempo para no hacer nada. También es importante.
+3,12,"Si vas a llorar, que sea sobre un dataset bien formateado."
+3,13,La Luna no tiene luz propia y aun así ilumina. Tú también puedes reflejar lo bueno.
+3,14,Pide feedback. Duele un poquito y ayuda un montón.
+3,15,Hoy es día de cerrar ciclos y pestañas.
+3,16,Las excusas no aparecen en el reporte final.
+3,17,Conversa con alguien que piense distinto a ti.
+3,18,Tu meta de hoy: una tarea difícil antes del almuerzo.
+3,19,El cerebro adora las listas. Dale una.
+3,20,Las mejores ideas se prueban rápido y barato.
+3,21,No confíes en un dato que nadie sabe de dónde salió.
+3,22,Hoy sonríele a alguien en la calle. Efecto mariposa activado.
+3,23,Un buen día empieza con la cama tendida.
+3,24,Hay días de subir y días de consolidar. Ambos cuentan.
+3,25,"Lee las instrucciones antes de pedir ayuda. Luego sí, pide ayuda."
+3,26,El talento sin constancia es solo potencial guardado en caché.
+3,27,Ordena tus prioridades como ordenas una tabla: de mayor a menor impacto.
+3,28,Hoy cambia de ruta para llegar a algún lado. Tu cerebro lo agradece.
+3,29,No todo lo que cuenta se puede contar.
+3,30,Sal a ver el cielo un ratico esta noche.
+3,31,"Si el código funciona y no sabes por qué, documéntalo igual."
+4,1,Haz las paces con tu bandeja de entrada.
+4,2,Tu tiempo es el recurso más escaso: invierte bien.
+4,3,La curiosidad es el mejor motor de búsqueda.
+4,4,Hoy dile a alguien que lo admiras.
+4,5,Los errores son datos. Guárdalos y aprende de ellos.
+4,6,Toma agua antes de que tu cuerpo te mande un error 404.
+4,7,La disciplina es elegir lo que quieres más sobre lo que quieres ahora.
+4,8,"Si algo te toma menos de dos minutos, hazlo ya."
+4,9,Mira hacia atrás solo para ver cuánto has avanzado.
+4,10,Hoy aprende una palabra nueva y úsala en una frase.
+4,11,Los gráficos de barras horizontales salvan etiquetas largas.
+4,12,Desconéctate para reconectarte.
+4,13,La comparación es la ladrona de la alegría.
+4,14,"Haz una pausa activa: estira, gira los hombros, vuelve."
+4,15,Un buen equipo vale más que un buen software.
+4,16,No pongas todos tus huevos en el mismo servidor.
+4,17,Prueba tus supuestos antes de construir sobre ellos.
+4,18,Hoy es buen día para empezar ese curso guardado en favoritos.
+4,19,La claridad le gana a la complejidad.
+4,20,Escuchar bien también es una forma de liderar.
+4,21,"Si no te gusta el resultado, cambia el proceso, no solo el ánimo."
+4,22,Tus hábitos son tus algoritmos personales. Optimízalos.
+4,23,Haz un respaldo de tus fotos. Hazlo por los recuerdos.
+4,24,Hoy evita el scroll infinito y busca el final feliz.
+4,25,Un buen resumen cabe en una frase.
+4,26,La creatividad también necesita rutina.
+4,27,Ríete de ti mismo: baja el estrés y sube el carisma.
+4,28,Lo urgente grita; lo importante susurra. Escucha el susurro.
+4,29,Hoy dale like a tu propio progreso.
+4,30,Explica tu trabajo como si se lo contaras a tu abuela.
+5,1,No hay dashboard que reemplace una buena conversación.
+5,2,"Antes de optimizar, mide."
+5,3,La Tierra gira a unos 1.670 km/h en el ecuador y aun así no te mareas. Tú puedes con este día.
+5,4,Tomar decisiones con datos es bueno; tomarlas con datos y empatía es mejor.
+5,5,Hoy organiza una carpeta. Solo una. Empieza por ahí.
+5,6,Tu yo de las 6 a. m. y tu yo de las 11 p. m. deberían hablar más.
+5,7,Lo que te inspira también te dice quién eres.
+5,8,Hoy ponle música a tu tarea más aburrida.
+5,9,"Un buen descanso mejora cualquier modelo, incluido el tuyo."
+5,10,"Sé la persona que llega con soluciones, no solo con problemas."
+5,11,Cada experto fue principiante alguna vez.
+5,12,Hoy comparte algo que sabes. Enseñar es aprender dos veces.
+5,13,La consistencia vence a la intensidad.
+5,14,"Si estás bloqueado, cambia de lugar."
+5,15,"Aprende a decir: no sé, pero lo averiguo."
+5,16,Un plan imperfecto en marcha le gana a un plan perfecto en el cajón.
+5,17,Hoy celebra a tu yo del pasado que hizo el esfuerzo.
+5,18,Las métricas de vanidad no pagan el arriendo.
+5,19,Lo que repites se vuelve fácil.
+5,20,"Revisa tu postura. Sí, ahorita."
+5,21,Tu historia también se cuenta con datos: los de tus decisiones diarias.
+5,22,"Las cosas buenas toman tiempo, como los datos bien limpios."
+5,23,"Hoy no te tomes nada personal, ni los errores de sintaxis."
+5,24,Ponle fecha límite a tus preocupaciones.
+5,25,Dale una segunda oportunidad a esa idea que descartaste.
+5,26,La intuición dice hacia dónde mirar; los datos dicen qué hay ahí.
+5,27,Hoy apaga una luz que no estés usando. El planeta te lo agradece.
+5,28,"Haz que tu presencia sume, como una columna con buena calidad de datos."
+5,29,Las preguntas abiertas abren puertas.
+5,30,Un error a tiempo ahorra un desastre después.
+5,31,Hoy come algo verde. Tu cuerpo también tiene KPIs.
+6,1,Lo que no se comunica no existe.
+6,2,El silencio también es una respuesta. Úsalo con sabiduría.
+6,3,Hoy escribe esa idea antes de que se escape.
+6,4,No eres tus peores días.
+6,5,Aprende atajos: son pequeñas vacaciones de tiempo.
+6,6,La perfección es enemiga de lo entregado.
+6,7,Haz una lista de lo que sí lograste esta semana.
+6,8,Tu vibra es contagiosa: que sea de las buenas.
+6,9,"Si te cansas, descansa; no renuncies."
+6,10,"Un mapa no es el territorio, y un modelo no es la realidad."
+6,11,Hoy busca la belleza en algo cotidiano.
+6,12,Una buena pregunta ahorra diez reuniones.
+6,13,"Ten un plan B, pero dale todo al plan A."
+6,14,Hoy es día de agradecer al café.
+6,15,"Si algo falla siempre a la misma hora, no es mala suerte, es un patrón."
+6,16,Los sueños grandes se logran en pasos pequeños.
+6,17,Hoy deja algo mejor de como lo encontraste.
+6,18,Las emociones también son datos: obsérvalas sin juzgarlas.
+6,19,"La Vía Láctea tiene más de 100.000 millones de estrellas. Tu problema de hoy, en perspectiva, es pequeño."
+6,20,Haz algo hoy que tu yo de 15 años celebraría.
+6,21,El orden de los factores sí altera el producto cuando hablamos de prioridades.
+6,22,Hoy pregúntale a alguien cómo está y escucha la respuesta completa.
+6,23,"Cierra el día con una tarea terminada, aunque sea pequeña."
+6,24,La mejor herramienta es la que sabes usar bien.
+6,25,"Si nadie entiende tu gráfico, el problema no es el público."
+6,26,Hoy dale espacio a tu creatividad sin juzgarla.
+6,27,Las rutinas liberan energía para lo importante.
+6,28,Aprende algo de alguien menor que tú.
+6,29,Hoy hazle caso a tu cuerpo: él también manda alertas.
+6,30,No pongas tu paz en manos de un algoritmo de redes sociales.
+7,1,"Un buen dato llega a tiempo; uno perfecto, tarde."
+7,2,Hoy reconcíliate con algo que dejaste a medias.
+7,3,La suerte favorece a quien ya estaba practicando.
+7,4,Hoy pon tu canción favorita y baila un minuto.
+7,5,Revisa dos veces antes de darle enviar a todos.
+7,6,La claridad mental empieza con un escritorio despejado.
+7,7,Hoy elige una cosa en la que vas a ser excelente.
+7,8,Cuidar tu salud mental también es productivo.
+7,9,Los atajos que saltan la calidad salen caros.
+7,10,Hoy di gracias en voz alta.
+7,11,La creatividad es conectar puntos que nadie había unido.
+7,12,"Si una tarea te asusta, pártela en pedacitos."
+7,13,Hoy el reto es: cero quejas hasta el almuerzo.
+7,14,"Un buen informe responde: ¿y qué?, ¿y entonces?, ¿y ahora qué?"
+7,15,La envidia es un dato: te muestra lo que quieres.
+7,16,Hoy duerme media hora más temprano.
+7,17,Las estrellas que ves pueden haberse apagado hace siglos. Vive el presente.
+7,18,Hoy tómate una foto para recordar cómo estabas este día.
+7,19,Llama a alguien de tu familia sin ningún motivo.
+7,20,"Si algo te importa, agéndalo. Si no, suéltalo."
+7,21,Hoy aprende algo sobre tu ciudad que no sabías.
+7,22,La confianza se construye con pequeñas promesas cumplidas.
+7,23,Mira el problema desde otra columna.
+7,24,Hoy deja el celular lejos durante la comida.
+7,25,La calidad de tus preguntas define la calidad de tu vida.
+7,26,"Si estás en un bucle, rómpelo con un break."
+7,27,"Los datos no tienen sentimientos, pero las personas detrás sí."
+7,28,"Hoy pon en orden tus contraseñas, con un gestor, no en un post-it."
+7,29,Lo bueno de los lunes es que siempre hay otro. Lo bueno de hoy es que es hoy.
+7,30,Hoy sorprende a alguien con un mensaje bonito.
+7,31,Invierte en ti: es la acción que más rentabilidad da.
+8,1,El ruido no siempre es señal.
+8,2,Hoy prueba la regla 80/20: ¿qué 20% te da el 80% de resultados?
+8,3,"Sé amable con quien está aprendiendo, también con tu yo aprendiz."
+8,4,Hoy limpia la galería del celular. Tu almacenamiento te lo agradece.
+8,5,Haz una cosa difícil temprano y el resto del día será bajada.
+8,6,"El estrés es un indicador, no un estilo de vida."
+8,7,Hoy escucha más de lo que hablas.
+8,8,No subestimes el poder de una buena siesta de 20 minutos.
+8,9,"La gente olvida lo que dijiste, pero recuerda cómo la hiciste sentir."
+8,10,Hoy busca el lado curioso de un problema.
+8,11,Los planes cambian. Los valores no.
+8,12,Hoy celebra un error que te enseñó algo.
+8,13,Las preguntas incómodas suelen ser las más útiles.
+8,14,Revisa la fuente antes de compartir esa noticia.
+8,15,Hoy haz algo solo porque te divierte.
+8,16,La mejor visualización es la que se entiende en cinco segundos.
+8,17,Una tarea mal definida es una tarea que nunca termina.
+8,18,Hoy ponle límites amorosos a tu tiempo.
+8,19,El mejor momento para empezar fue ayer. El segundo mejor es hoy.
+8,20,Hoy deja una nota bonita en algún lugar inesperado.
+8,21,La simplicidad es la máxima sofisticación.
+8,22,"Si te sientes perdido, vuelve al propósito."
+8,23,Hoy anota cuánto tiempo pasas en el celular. Solo mirar ya cambia cosas.
+8,24,Cada experto tiene una carpeta llena de intentos fallidos.
+8,25,Hoy elige el camino largo y disfruta el paisaje.
+8,26,No compitas con nadie más que con tus excusas.
+8,27,Hoy sé el dato atípico que rompe la tendencia gris.
+8,28,El buen humor es el mejor lubricante para los días aceitosos.
+8,29,Hoy haz una lista de cosas que te hacen feliz y gratis.
+8,30,Un sí con entusiasmo vale más que tres sí por compromiso.
+8,31,Hoy revisa tus metas del año. Aún hay tiempo.
+9,1,Los grandes cambios empiezan como pequeños experimentos.
+9,2,Hoy tómate cinco minutos para respirar sin pantalla.
+9,3,"Deja que los resultados hablen, pero ayúdales con un buen gráfico."
+9,4,"Hoy perdona a alguien, aunque sea en silencio."
+9,5,La disciplina de hoy es la libertad de mañana.
+9,6,Hoy pregunta por qué cinco veces seguidas. Llegarás a la raíz.
+9,7,La vida es corta para usar Comic Sans en un informe.
+9,8,Hoy haz algo amable sin contárselo a nadie.
+9,9,"Si un día sale mal, no conviertas eso en una tendencia."
+9,10,Hoy elige la versión simple.
+9,11,Tu atención es valiosa: decide a quién se la regalas.
+9,12,Hoy aprende a decir no con cariño.
+9,13,"Lo que se mide mejora, y lo que se celebra se repite."
+9,14,Hoy cocina algo nuevo.
+9,15,"Los datos cuentan historias, pero tú decides el final."
+9,16,El conocimiento compartido crece.
+9,17,Hoy haz espacio para lo inesperado.
+9,18,Más vale un dato confiable que diez dudosos.
+9,19,Hoy elige una persona a quien ayudar.
+9,20,Cuida tus ojos: cada 20 minutos mira 20 segundos algo a 6 metros.
+9,21,"Hoy no te expliques tanto: lo que es para ti, fluye."
+9,22,Recuerda: el sol de hoy también salió por ti.
+9,23,"Hoy ordena tus finanzas, aunque sea mirando el extracto."
+9,24,La creatividad florece con un poco de aburrimiento.
+9,25,Hoy brinda con agua por tus logros.
+9,26,"Los atajos mentales ahorran tiempo, pero a veces cuestan precisión."
+9,27,Hoy busca un amanecer o un atardecer y míralo completo.
+9,28,"No hagas hoy la limpieza de datos que debiste hacer ayer... bueno, sí, hazla."
+9,29,Hoy hazle mantenimiento a una amistad.
+9,30,Un buen nombre de columna es un acto de amor.
+10,1,Hoy deja de esperar el momento perfecto.
+10,2,Hoy lee algo que no tenga que ver con tu trabajo.
+10,3,"Si la respuesta te parece demasiado buena, revisa el filtro."
+10,4,"Hoy da las gracias a quien limpia, cocina o te atiende."
+10,5,La energía va donde va tu atención.
+10,6,Hoy escribe una carta a tu yo del próximo año.
+10,7,Cada día tiene 1.440 minutos. Regálate unos cuantos.
+10,8,Hoy sal a caminar sin destino.
+10,9,El cielo nocturno es la base de datos más antigua de la humanidad.
+10,10,Hoy descubre una canción nueva y ponla en repeat.
+10,11,Aprende de los datos atípicos: a veces son los únicos que dicen la verdad.
+10,12,Hoy ten paciencia con la tecnología y con la gente.
+10,13,"Una tarea a la vez, un día a la vez."
+10,14,Hoy invita a alguien a un café.
+10,15,"Si algo no se puede automatizar, al menos que sea agradable."
+10,16,Hoy cambia la contraseña que llevas años usando.
+10,17,El fracaso es solo un dato más en el camino.
+10,18,Hoy deja tu lugar un poquito más bonito.
+10,19,Las mejores ideas suelen sonar raras al principio.
+10,20,Hoy anota tu energía de 1 a 10 cada tres horas. Encontrarás tu patrón.
+10,21,"No importa qué tan lento vayas, sigues adelantando a quien no arrancó."
+10,22,Hoy regálate un momento de silencio.
+10,23,Una buena conversación es el mejor algoritmo de recomendación.
+10,24,Hoy haz una cosa que te dé un poquito de miedo.
+10,25,Revisa tus supuestos como revisas la ortografía.
+10,26,Hoy organiza tu semana en un papel.
+10,27,Mercurio retrógrado no tiene la culpa de todo. A veces fue el Wi-Fi.
+10,28,Hoy cuida tus palabras: crean realidad.
+10,29,El orden atrae ideas; el caos atrae pendientes.
+10,30,Hoy pregúntale a un niño qué piensa del mundo.
+10,31,La humildad es reconocer que siempre hay más datos.
+11,1,Hoy suelta una expectativa que te pesa.
+11,2,"Si un gráfico necesita mucha explicación, simplifícalo."
+11,3,Hoy pon un recordatorio para beber agua.
+11,4,La gratitud convierte lo que tienes en suficiente.
+11,5,"Hoy ponte la ropa que más te gusta, sin ocasión especial."
+11,6,"Los buenos hábitos son aburridos, por eso funcionan."
+11,7,Hoy cuenta un chiste malo. El mundo necesita reírse.
+11,8,"Aprende de quien sabe, pero piensa por ti."
+11,9,Hoy apaga la pantalla una hora antes de dormir.
+11,10,La calma también es una decisión.
+11,11,Hoy reconoce el esfuerzo de alguien en público.
+11,12,Un dato bien presentado convence más que mil argumentos.
+11,13,Hoy regala algo que ya no uses.
+11,14,El universo tiene unos 13.800 millones de años; sin afán.
+11,15,Hoy pregúntate: ¿esto lo hago por mí o por quedar bien?
+11,16,Las cosas pequeñas hechas con amor se notan.
+11,17,Hoy prueba escribir con la otra mano. Tu cerebro se despierta.
+11,18,No hay mejor analítica que la autoreflexión honesta.
+11,19,"Hoy toma un descanso real, no uno mirando el celular."
+11,20,Los buenos amigos son como un buen backup: están cuando todo falla.
+11,21,Hoy busca una buena noticia y compártela.
+11,22,Sé constante como la órbita de la Tierra: 365 días y nunca falla.
+11,23,Hoy deja de lado la queja y busca el dato.
+11,24,La mente ordenada encuentra lo que busca.
+11,25,Hoy empieza algo que puedas terminar hoy.
+11,26,Ser amable no cuesta y rinde muchísimo.
+11,27,Hoy no le hagas caso al síndrome del impostor: tus datos dicen otra cosa.
+11,28,Las mejores rutas no siempre son las más rápidas.
+11,29,Hoy cierra lo que abriste.
+11,30,El aprendizaje no tiene fecha de vencimiento.
+12,1,Hoy pon tu nombre en algo de lo que te sientas orgulloso.
+12,2,Hasta las estrellas necesitan la noche para brillar.
+12,3,"Hoy haz algo fuera de tu zona de confort, aunque sea pequeñito."
+12,4,Un buen día es la suma de pequeñas buenas decisiones.
+12,5,Hoy tómate un momento para mirar tu progreso del año.
+12,6,"Si dudas entre dos opciones, lanza una moneda y mira qué esperabas que saliera."
+12,7,Hoy busca a alguien que te haga reír.
+12,8,Lo que haces todos los días importa más que lo que haces de vez en cuando.
+12,9,Hoy sé la versión de ti que te gustaría conocer.
+12,10,Hoy termina el día pensando en lo que salió bien.
+12,11,Cada día es un nuevo registro en tu base de datos. Que sea uno bonito.
+12,12,Hoy pon el temporizador 25 minutos y enfócate solo en una cosa.
+12,13,"Un buen filtro te ahorra horas de búsqueda, en Excel y en la vida."
+12,14,Hoy agradece a tu cuerpo por llevarte a todas partes.
+12,15,No todas las batallas merecen tu energía.
+12,16,Hoy haz una cosa que llevas aplazando desde hace un mes.
+12,17,"Un buen día no necesita ser perfecto, solo necesita ser tuyo."
+12,18,"Hoy revisa que tus datos tengan fuente, fecha y dueño."
+12,19,La amabilidad también es una métrica de éxito.
+12,20,Hoy mira las estrellas y pide un deseo con plan de acción.
+12,21,"Los resultados llegan después de la constancia, no antes."
+12,22,Hoy elige una palabra que defina tu día y vívela.
+12,23,El mejor dashboard es el que alguien usa todos los días.
+12,24,Hoy escribe tres cosas que aprendiste esta semana.
+12,25,Tu ritmo es tu ritmo. No lo compares con el de nadie.
+12,26,Hoy suelta el control de lo que no depende de ti.
+12,27,"Si la tabla tiene más de 50 columnas, alguien tiene que hablar con alguien."
+12,28,"Hoy ponle una meta divertida al día, como no decir ""ahorita""."
+12,29,"La Luna se aleja de la Tierra unos 3,8 cm cada año. Hay distancias que se notan poco a poco."
+12,30,Hoy sé generoso con los elogios y preciso con las críticas.
+12,31,"Termina lo que empiezas, o al menos ponle una nota de dónde quedó."
