@@ -1,12 +1,21 @@
-# Envía el horóscopo diario de TautiAstra todos los días a las 7:00 a. m. (hora Colombia).
-# GitHub usa hora UTC: 7:00 a. m. en Bogotá (UTC-5) = 12:00 UTC.
-# Ojo: GitHub a veces arranca las tareas programadas con 10-30 minutos de retraso.
+# Envía el horóscopo diario de TautiAstra temprano en la mañana (hora Colombia).
+# GitHub usa hora UTC (Bogotá = UTC-5) y retrasa mucho las tareas programadas,
+# sobre todo las que caen en punto (12:00 UTC llegó a arrancar 8 horas tarde).
+# Por eso hay varios intentos, en minutos "raros" y desde las 5 a. m.:
+# el primero que arranque envía, y los demás no reenvían porque el script
+# salta a quien ya recibió el correo hoy (ultimo_envio). Si a alguien le
+# falló el envío, el siguiente intento lo vuelve a intentar.
 
 name: Horóscopo diario
 
 on:
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "7 10 * * *"    # 5:07 a. m. Bogotá
+    - cron: "37 10 * * *"   # 5:37 a. m.
+    - cron: "13 11 * * *"   # 6:13 a. m.
+    - cron: "47 11 * * *"   # 6:47 a. m.
+    - cron: "23 12 * * *"   # 7:23 a. m. (respaldo)
+    - cron: "17 14 * * *"   # 9:17 a. m. (último respaldo)
   workflow_dispatch:        # botón "Run workflow" para probarlo a mano
     inputs:
       modo:

@@ -213,6 +213,12 @@ def main() -> None:
             print(f"Vista previa guardada: {ruta}")
         return
 
+    # Hay varios intentos programados al día: si ya todos recibieron el de hoy,
+    # termina sin conectarse al correo.
+    if not args.prueba and not args.forzar and all(s.get("ultimo_envio") == hoy for s in activos):
+        print(f"Todos ya recibieron el horóscopo de hoy ({hoy}). Nada que enviar.")
+        return
+
     srv, usuario = conectar()
     try:
         if args.prueba:
